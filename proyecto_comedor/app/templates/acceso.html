@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Control de Acceso al Comedor</h2>
+<p><a href="{{ url_for('acceso_por_dia') }}">Ver estudiantes ingresados hoy &raquo;</a></p>
+
+<form method="post" class="row g-2 mb-4">
+    <div class="col-md-8">
+        <input type="text" name="busqueda" class="form-control" placeholder="Buscar por carne o nombre" required>
+    </div>
+    <div class="col-md-4">
+        <button class="btn btn-primary w-100" type="submit">Buscar</button>
+    </div>
+</form>
+
+{% if resultado is not none %}
+    {% if resultado|length == 0 %}
+        <div class="alert alert-warning">No se encontraron estudiantes.</div>
+    {% else %}
+    <table class="table table-bordered bg-white">
+        <thead>
+            <tr>
+                <th>Carne</th><th>Nombre</th><th>Seccion</th><th>Beca activa</th><th>Ingreso hoy</th><th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in resultado %}
+            <tr>
+                <td>{{ e.carnet }}</td>
+                <td>{{ e.nombre }} {{ e.primer_apellido }}</td>
+                <td>{{ e.seccion }}</td>
+                <td>{{ "Si" if e.tiene_beca == 1 else "No" }}</td>
+                <td>{{ "Si" if e.ingreso_hoy == 1 else "No" }}</td>
+                <td>
+                    {% if e.tiene_beca == 1 and e.ingreso_hoy == 0 %}
+                    <form method="post" action="{{ url_for('acceso_registrar', id_estudiante=e.id_estudiante) }}">
+                        <button class="btn btn-success btn-sm">Registrar ingreso</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Secciones</h2>
+    <a href="{{ url_for('secciones_nuevo') }}" class="btn btn-primary">+ Nueva seccion</a>
+</div>
+<table class="table table-bordered bg-white">
+    <thead><tr><th>Nivel</th><th>Grupo</th><th>Año lectivo</th><th>Total estudiantes</th></tr></thead>
+    <tbody>
+        {% for s in secciones %}
+        <tr>
+            <td>{{ s.nivel }}</td>
+            <td>{{ s.grupo }}</td>
+            <td>{{ s.anio_lectivo }}</td>
+            <td>{{ s.total_estudiantes }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-center">No hay secciones registradas.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

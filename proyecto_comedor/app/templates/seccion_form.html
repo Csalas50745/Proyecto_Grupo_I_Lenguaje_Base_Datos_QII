@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Nueva seccion</h2>
+<form method="post" class="bg-white p-4 rounded shadow-sm">
+    <div class="row g-3">
+        <div class="col-md-4"><label class="form-label">Nivel</label><input name="nivel" class="form-control" required></div>
+        <div class="col-md-4"><label class="form-label">Grupo</label><input name="grupo" class="form-control" required></div>
+        <div class="col-md-4"><label class="form-label">Año lectivo</label><input type="number" name="anio" class="form-control" value="2026" required></div>
+    </div>
+    <button class="btn btn-primary mt-3" type="submit">Guardar</button>
+</form>
+{% endblock %}

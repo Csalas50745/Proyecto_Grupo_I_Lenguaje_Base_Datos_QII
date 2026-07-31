@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Asignar beca a estudiante</h2>
+<form method="post" class="bg-white p-4 rounded shadow-sm">
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Estudiante</label>
+            <select name="id_estudiante" class="form-select" required>
+                {% for e in estudiantes %}
+                <option value="{{ e.id_estudiante }}">{{ e.carnet }} - {{ e.nombre }} {{ e.primer_apellido }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Beca</label>
+            <select name="id_beca" class="form-select" required>
+                {% for b in becas %}
+                <option value="{{ b.id_beca }}">{{ b.tipo_beca }} ({{ b.porcentaje_beneficio }}%)</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-12"><label class="form-label">Observaciones</label><textarea name="observaciones" class="form-control"></textarea></div>
+    </div>
+    <button class="btn btn-primary mt-3" type="submit">Asignar</button>
+</form>
+{% endblock %}
