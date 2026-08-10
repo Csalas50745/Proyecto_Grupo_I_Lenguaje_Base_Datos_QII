@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Becas</h2>
+    <div>
+        <a href="{{ url_for('becas_asignar') }}" class="btn btn-outline-primary">Asignar a estudiante</a>
+        <a href="{{ url_for('becas_nueva') }}" class="btn btn-primary">+ Nueva beca</a>
+    </div>
+</div>
+<table class="table table-bordered bg-white">
+    <thead><tr><th>Tipo</th><th>Porcentaje</th><th>Inicio</th><th>Fin</th><th>Estado</th><th>Dias restantes</th></tr></thead>
+    <tbody>
+        {% for b in becas %}
+        <tr>
+            <td>{{ b.tipo_beca }}</td>
+            <td>{{ b.porcentaje_beneficio }}%</td>
+            <td>{{ b.fecha_inicio }}</td>
+            <td>{{ b.fecha_fin or 'Sin limite' }}</td>
+            <td>{{ b.estado }}</td>
+            <td>{{ b.dias_restantes }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center">No hay becas registradas.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Estudiantes</h2>
+    <a href="{{ url_for('estudiantes_nuevo') }}" class="btn btn-primary">+ Nuevo estudiante</a>
+</div>
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-8">
+        <input type="text" name="q" value="{{ buscar }}" class="form-control" placeholder="Buscar por carne o nombre">
+    </div>
+    <div class="col-md-2"><button class="btn btn-secondary w-100">Buscar</button></div>
+</form>
+<table class="table table-bordered bg-white">
+    <thead><tr><th>Carne</th><th>Nombre completo</th><th>Seccion</th><th>Estado</th><th></th></tr></thead>
+    <tbody>
+        {% for e in estudiantes %}
+        <tr>
+            <td>{{ e.carnet }}</td>
+            <td>{{ e.nombre }} {{ e.primer_apellido }} {{ e.segundo_apellido or '' }}</td>
+            <td>{{ e.seccion }}</td>
+            <td>{{ e.estado }}</td>
+            <td>
+                <form method="post" action="{{ url_for('estudiantes_eliminar', id_estudiante=e.id_estudiante) }}"
+                      onsubmit="return confirm('¿Eliminar este estudiante?');">
+                    <button class="btn btn-danger btn-sm">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center">No hay estudiantes registrados.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

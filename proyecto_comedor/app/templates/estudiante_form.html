@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Nuevo estudiante</h2>
+<form method="post" class="bg-white p-4 rounded shadow-sm">
+    <div class="row g-3">
+        <div class="col-md-4"><label class="form-label">Carne</label><input name="carnet" class="form-control" required></div>
+        <div class="col-md-4"><label class="form-label">Nombre</label><input name="nombre" class="form-control" required></div>
+        <div class="col-md-4"><label class="form-label">Primer apellido</label><input name="apellido1" class="form-control" required></div>
+        <div class="col-md-4"><label class="form-label">Segundo apellido</label><input name="apellido2" class="form-control"></div>
+        <div class="col-md-4"><label class="form-label">Fecha de nacimiento</label><input type="date" name="fecha_nac" class="form-control"></div>
+        <div class="col-md-4">
+            <label class="form-label">Seccion</label>
+            <select name="id_seccion" class="form-select" required>
+                {% for s in secciones %}
+                <option value="{{ s.id_seccion }}">{{ s.nivel }} - {{ s.grupo }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-6"><label class="form-label">Direccion</label><input name="direccion" class="form-control"></div>
+        <div class="col-md-6"><label class="form-label">Telefono</label><input name="telefono" class="form-control"></div>
+    </div>
+    <button class="btn btn-primary mt-3" type="submit">Guardar</button>
+</form>
+{% endblock %}

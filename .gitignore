@@ -1,0 +1,23 @@
+# Entorno virtual
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Variables de entorno con credenciales reales
+.env
+
+# Wallet de Oracle (nunca se sube)
+wallet/
+Wallet_IIQ2026/
+*.sso
+*.p12
+*.pem
+tnsnames.ora
+sqlnet.ora
+ojdbc.properties
+
+# Archivos del sistema/editor
+.vscode/
+.DS_Store
+Thumbs.db
