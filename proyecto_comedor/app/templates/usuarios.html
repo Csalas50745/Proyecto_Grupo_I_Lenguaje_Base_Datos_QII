@@ -2,7 +2,7 @@
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2>Usuarios</h2>
-    <a href="{{ url_for('usuarios_nuevo') }}" class="btn btn-primary">+ Nuevo usuario</a>
+    <a href="{{ url_for('usuarios.nuevo') }}" class="btn btn-primary">+ Nuevo usuario</a>
 </div>
 <table class="table table-bordered bg-white">
     <thead><tr><th>Usuario</th><th>Correo</th><th>Rol</th><th>Estado</th><th></th></tr></thead>
@@ -14,7 +14,7 @@
             <td>{{ u.nombre_rol }}</td>
             <td>{{ u.estado }}</td>
             <td>
-                <form method="post" action="{{ url_for('usuarios_eliminar', id_usuario=u.id_usuario) }}"
+                <form method="post" action="{{ url_for('usuarios.eliminar', id_usuario=u.id_usuario) }}"
                       onsubmit="return confirm('¿Eliminar este usuario?');">
                     <button class="btn btn-danger btn-sm">Eliminar</button>
                 </form>

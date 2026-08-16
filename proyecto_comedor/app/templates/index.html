@@ -3,9 +3,9 @@
 <h1>Sistema digital para control de acceso en colegios</h1>
 <p class="text-muted">Modulo de becas alimentarias y control de acceso al comedor.</p>
 <div class="row g-3 mt-2">
-    <div class="col-md-3"><a class="btn btn-primary w-100 py-3" href="{{ url_for('acceso_control') }}">Control de Acceso</a></div>
-    <div class="col-md-3"><a class="btn btn-secondary w-100 py-3" href="{{ url_for('estudiantes_listar') }}">Estudiantes</a></div>
-    <div class="col-md-3"><a class="btn btn-secondary w-100 py-3" href="{{ url_for('becas_listar') }}">Becas</a></div>
-    <div class="col-md-3"><a class="btn btn-secondary w-100 py-3" href="{{ url_for('usuarios_listar') }}">Usuarios</a></div>
+    <div class="col-md-3"><a class="btn btn-primary w-100 py-3" href="{{ url_for('acceso.control') }}">Control de Acceso</a></div>
+    <div class="col-md-3"><a class="btn btn-secondary w-100 py-3" href="{{ url_for('estudiantes.listar') }}">Estudiantes</a></div>
+    <div class="col-md-3"><a class="btn btn-secondary w-100 py-3" href="{{ url_for('becas.listar') }}">Becas</a></div>
+    <div class="col-md-3"><a class="btn btn-secondary w-100 py-3" href="{{ url_for('usuarios.listar') }}">Usuarios</a></div>
 </div>
 {% endblock %}

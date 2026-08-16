@@ -1,0 +1,1 @@
+"""Controladores (blueprints): cada modulo agrupa las rutas de un recurso."""

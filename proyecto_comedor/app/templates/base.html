@@ -8,13 +8,13 @@
 <body class="bg-light">
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
         <div class="container">
-            <a class="navbar-brand" href="{{ url_for('index') }}">Comedor Escolar</a>
+            <a class="navbar-brand" href="{{ url_for('general.index') }}">Comedor Escolar</a>
             <div class="navbar-nav">
-                <a class="nav-link" href="{{ url_for('acceso_control') }}">Control de Acceso</a>
-                <a class="nav-link" href="{{ url_for('estudiantes_listar') }}">Estudiantes</a>
-                <a class="nav-link" href="{{ url_for('becas_listar') }}">Becas</a>
-                <a class="nav-link" href="{{ url_for('secciones_listar') }}">Secciones</a>
-                <a class="nav-link" href="{{ url_for('usuarios_listar') }}">Usuarios</a>
+                <a class="nav-link" href="{{ url_for('acceso.control') }}">Control de Acceso</a>
+                <a class="nav-link" href="{{ url_for('estudiantes.listar') }}">Estudiantes</a>
+                <a class="nav-link" href="{{ url_for('becas.listar') }}">Becas</a>
+                <a class="nav-link" href="{{ url_for('secciones.listar') }}">Secciones</a>
+                <a class="nav-link" href="{{ url_for('usuarios.listar') }}">Usuarios</a>
             </div>
         </div>
     </nav>

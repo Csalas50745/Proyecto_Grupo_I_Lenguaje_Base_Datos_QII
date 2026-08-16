@@ -1,23 +1,27 @@
 # Entorno virtual
 venv/
 env/
+.venv/
 __pycache__/
 *.pyc
 
-# Variables de entorno con credenciales reales
-.env
-
-# Wallet de Oracle (nunca se sube)
-wallet/
-Wallet_IIQ2026/
-*.sso
-*.p12
-*.pem
-tnsnames.ora
-sqlnet.ora
-ojdbc.properties
-
 # Archivos del sistema/editor
 .vscode/
+.idea/
 .DS_Store
 Thumbs.db
+
+# ---------------------------------------------------------------------------
+# NOTA PARA EL GRUPO
+#
+# El wallet de Oracle (proyecto_comedor/wallet/) y el archivo .env SI se
+# versionan a proposito, para que al clonar el repositorio el proyecto corra
+# sin ningun paso manual.
+#
+# Es una decision consciente y valida para este trabajo academico, pero no es
+# la practica correcta en un proyecto real: cualquiera con acceso al
+# repositorio puede conectarse a la base de datos.
+#
+# Al terminar el curso conviene cambiar la contrasena del usuario COMEDOR_APP
+# desde la consola de Oracle Cloud.
+# ---------------------------------------------------------------------------
