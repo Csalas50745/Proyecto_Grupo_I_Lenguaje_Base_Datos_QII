@@ -339,6 +339,8 @@ CREATE OR REPLACE PACKAGE PKG_USUARIO_ROL AS
                                      p_id_estado IN NUMBER);
     PROCEDURE sp_usuario_eliminar(p_id IN NUMBER);
     PROCEDURE sp_listar_usuarios(p_cursor OUT PKG_TIPOS.t_cursor);
+    PROCEDURE sp_autenticar(p_nombre_usuario IN VARCHAR2, p_contrasena IN VARCHAR2,
+                             p_cursor OUT PKG_TIPOS.t_cursor);
 
     PROCEDURE sp_rol_insertar(p_nombre IN VARCHAR2, p_descripcion IN VARCHAR2, p_id OUT NUMBER);
     PROCEDURE sp_rol_eliminar(p_id IN NUMBER);
@@ -354,8 +356,11 @@ CREATE OR REPLACE PACKAGE BODY PKG_USUARIO_ROL AS
                                    p_contrasena IN VARCHAR2, p_id_rol IN NUMBER,
                                    p_id_estado IN NUMBER, p_id OUT NUMBER) IS
     BEGIN
+        -- La contrasena entra en claro y se guarda siempre resumida (SHA-256).
         INSERT INTO USUARIO(nombre_usuario, correo, contrasena, id_rol, id_estado)
-        VALUES (p_nombre_usuario, p_correo, p_contrasena, p_id_rol, p_id_estado)
+        VALUES (p_nombre_usuario, p_correo,
+                FN_HASH_CONTRASENA(p_nombre_usuario, p_contrasena),
+                p_id_rol, p_id_estado)
         RETURNING id_usuario INTO p_id;
         COMMIT;
     END sp_usuario_insertar;
@@ -399,6 +404,26 @@ CREATE OR REPLACE PACKAGE BODY PKG_USUARIO_ROL AS
             JOIN ROL r ON r.id_rol = u.id_rol
             ORDER BY u.nombre_usuario;
     END sp_listar_usuarios;
+
+
+    -- Valida las credenciales de una cuenta para el inicio de sesion.
+    -- Si son correctas, el cursor trae una sola fila con los datos de la cuenta.
+    -- Si no lo son, el cursor sale VACIO: la aplicacion no puede distinguir si
+    -- fallo el nombre de usuario o la contrasena, y asi no le da pistas a nadie.
+    PROCEDURE sp_autenticar(p_nombre_usuario IN VARCHAR2, p_contrasena IN VARCHAR2,
+                             p_cursor OUT PKG_TIPOS.t_cursor) IS
+        v_id_usuario NUMBER;
+    BEGIN
+        v_id_usuario := FN_VALIDAR_LOGIN(p_nombre_usuario, p_contrasena);
+
+        OPEN p_cursor FOR
+            SELECT u.id_usuario, u.nombre_usuario, u.correo,
+                   u.id_rol, r.nombre_rol
+            FROM USUARIO u
+            JOIN ROL r ON r.id_rol = u.id_rol
+            WHERE v_id_usuario > 0
+              AND u.id_usuario = v_id_usuario;
+    END sp_autenticar;
 
     PROCEDURE sp_rol_insertar(p_nombre IN VARCHAR2, p_descripcion IN VARCHAR2, p_id OUT NUMBER) IS
     BEGIN

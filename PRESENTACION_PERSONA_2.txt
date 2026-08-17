@@ -1,0 +1,242 @@
+================================================================================
+                    SISTEMA DE CONTROL DE COMEDOR ESCOLAR
+                           Presentación - Persona 2
+================================================================================
+
+RESPONSABLE DE: LÓGICA DE NEGOCIO Y CONTROLADORES (RUTAS HTTP)
+
+================================================================================
+QUÉ HIZO ESTA PERSONA
+================================================================================
+
+1. CONTROLADOR DE ACCESO AL COMEDOR (rutas_acceso.py)
+   - Registro diario de estudiantes que almuerzan
+   - Búsqueda por carné o nombre
+   - Verificación de becas activas
+   - Historial de ingresos del día
+   - Estadísticas de acceso
+
+2. CONTROLADOR DE BECAS (rutas_becas.py)
+   - Gestión de tipos de beca (100%, 75%, 50%)
+   - Asignación de becas a estudiantes
+   - Visualización de becas vigentes
+   - Reportes de beneficiarios
+
+3. CONTROLADOR DE USUARIOS (rutas_usuarios.py)
+   - Administración de cuentas (admin, operador)
+   - Creación y eliminación de usuarios
+   - Gestión de roles y permisos
+   - Historial de usuarios
+
+4. CONTROLADOR GENERAL (rutas_generales.py)
+   - Login y logout
+   - Página de inicio
+   - Navegación general
+
+================================================================================
+TECNOLOGÍA USADA
+================================================================================
+
+- Python Flask (blueprints para rutas)
+- HTTP GET, POST, PUT, DELETE
+- Formularios HTML con validación
+- Redirección y flash messages
+- Interacción con modelos de datos
+
+================================================================================
+FUNCIONALIDADES PRINCIPALES DE ESTA PERSONA
+================================================================================
+
+✓ Registro de acceso diario al comedor
+✓ Búsqueda y filtrado de estudiantes
+✓ Verificación de becas en tiempo real
+✓ CRUD de becas (crear, leer, actualizar, eliminar)
+✓ CRUD de usuarios (crear, leer, actualizar, eliminar)
+✓ Validación de datos de entrada
+✓ Manejo de errores y mensajes al usuario
+✓ Redirecciones según permisos
+
+================================================================================
+ARCHIVOS PRINCIPALES
+================================================================================
+
+app/controllers/rutas_acceso.py
+  - POST /acceso → Registrar ingreso
+  - GET /acceso → Ver formulario de registro
+  - GET /acceso/dia → Ver ingresos del día
+
+app/controllers/rutas_becas.py
+  - GET /becas → Listar becas
+  - POST /becas → Crear beca
+  - GET /becas/<id>/editar → Editar beca
+  - POST /becas/<id>/actualizar → Guardar cambios
+  - POST /becas/<id>/eliminar → Borrar beca
+  - GET /becas/asignar → Formulario de asignación
+
+app/controllers/rutas_usuarios.py
+  - GET /usuarios → Listar usuarios
+  - POST /usuarios → Crear usuario
+  - GET /usuarios/<id>/editar → Editar usuario
+  - POST /usuarios/<id>/actualizar → Guardar cambios
+  - POST /usuarios/<id>/eliminar → Borrar usuario
+
+app/controllers/rutas_generales.py
+  - GET / → Página de inicio
+  - GET /login → Formulario de login
+  - POST /login → Validar credenciales
+  - GET /logout → Cerrar sesión
+  - GET /sin-acceso → Página de acceso denegado
+
+================================================================================
+FLUJOS PRINCIPALES
+================================================================================
+
+FLUJO 1: Registrar acceso al comedor
+  1. Usuario abre /acceso
+  2. Ve formulario de búsqueda
+  3. Busca estudiante por carné o nombre
+  4. Sistema verifica si tiene beca activa
+  5. Usuario confirma ingreso
+  6. Sistema registra en base de datos
+  7. Muestra confirmación
+
+FLUJO 2: Asignar beca a estudiante
+  1. Usuario abre /becas/asignar
+  2. Busca estudiante
+  3. Selecciona tipo de beca
+  4. Indica fecha de inicio y fin
+  5. Confirma
+  6. Sistema registra en base de datos
+
+FLUJO 3: Crear nuevo usuario
+  1. Admin abre /usuarios
+  2. Hace click en "Crear usuario"
+  3. Llena formulario (nombre, usuario, contraseña, rol)
+  4. Confirma
+  5. Sistema crea cuenta y hash de contraseña
+  6. Muestra confirmación
+
+================================================================================
+DECISIONES DE DISEÑO
+================================================================================
+
+1. SEPARACIÓN DE RESPONSABILIDADES:
+   → Controladores: solo manejan HTTP requests/responses
+   → Modelos: contienen lógica de negocio
+   → Vistas: solo presentan datos (renderizar HTML)
+
+2. VALIDACIÓN EN DOS CAPAS:
+   → Cliente (HTML): validación básica (required, type)
+   → Servidor (Python): validación completa
+
+3. MENSAJES AL USUARIO:
+   → Flash messages para confirmaciones
+   → Redirecciones tras acciones exitosas
+   → Errores claros y accionables
+
+4. MÉTODOS HTTP CORRECTOS:
+   → GET: consultas (no modifican datos)
+   → POST: creación/modificación (modifica datos)
+   → Las formas usan POST, los botones usan GET cuando es consulta
+
+================================================================================
+VALIDACIONES IMPLEMENTADAS
+================================================================================
+
+En Acceso:
+  ✓ Validar que estudiante existe
+  ✓ Validar que ya no ingresó hoy
+  ✓ Validar que tiene beca activa
+
+En Becas:
+  ✓ Validar que porcentaje sea válido (50, 75, 100)
+  ✓ Validar que fechas de inicio < fin
+  ✓ Validar que estudiante existe
+  ✓ Validar que no hay becas superpuestas
+
+En Usuarios:
+  ✓ Validar que usuario no existe (username único)
+  ✓ Validar que contraseña es fuerte (mínimo 8 caracteres)
+  ✓ Validar que rol existe
+
+================================================================================
+EJEMPLOS DE CÓDIGO
+================================================================================
+
+Controlador típico (rutas_acceso.py):
+
+@acceso_bp.route('/acceso', methods=['GET', 'POST'])
+@require_cuenta()  # Decorador de seguridad
+def control():
+    """Registra acceso de un estudiante al comedor."""
+    if request.method == 'POST':
+        # Obtener datos del formulario
+        carne = request.form.get('carne')
+        
+        # Validar datos
+        if not carne:
+            flash("Carné requerido", "error")
+            return redirect(url_for('acceso.control'))
+        
+        # Llamar modelo para registrar
+        resultado = acceso_registrar(carne)
+        
+        # Mostrar resultado
+        if resultado['exito']:
+            flash("Acceso registrado", "success")
+        else:
+            flash(resultado['mensaje'], "error")
+        
+        return redirect(url_for('acceso.control'))
+    
+    # GET: mostrar formulario
+    return render_template('acceso.html')
+
+================================================================================
+INTERACCIÓN CON MODELOS
+================================================================================
+
+Los controladores NO hacen consultas SQL directas.
+En cambio, llaman funciones de los modelos:
+
+Ejemplo:
+  from models.acceso import acceso_registrar
+  
+  resultado = acceso_registrar(carne_estudiante)
+  
+El modelo (models/acceso.py):
+  - Valida el carné
+  - Verifica si tiene beca
+  - Llama procedimiento en Oracle
+  - Devuelve resultado
+
+Los controladores solo coordinan el flujo HTTP.
+
+================================================================================
+SEGURIDAD EN CONTROLADORES
+================================================================================
+
+✓ @require_cuenta() → Solo usuarios con login
+✓ @require_editables() → Solo admin/operador
+✓ Validación de CSRF (protección contra ataques)
+✓ Rate limiting (opcional, puede agregarse)
+✓ Sanitización de entrada
+✓ Validación en servidor (no confiar en cliente)
+
+================================================================================
+PRÓXIMOS DESARROLLOS POSIBLES
+================================================================================
+
+- Agregar filtros más complejos (por fecha, rango, etc.)
+- Implementar exportación a Excel/PDF
+- Agregar confirmación en acciones críticas (eliminar)
+- Implementar búsqueda avanzada
+- Agregar batch operations (acciones en masa)
+
+================================================================================
+
+En resumen: Esta persona hizo todo lo relacionado con las RUTAS HTTP,
+la COORDINACIÓN de peticiones, y la LÓGICA DE PRESENTACIÓN.
+Es el corazón de la interacción usuario-sistema.
+
+================================================================================

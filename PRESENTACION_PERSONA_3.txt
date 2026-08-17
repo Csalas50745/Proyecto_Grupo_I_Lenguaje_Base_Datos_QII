@@ -1,0 +1,356 @@
+================================================================================
+                    SISTEMA DE CONTROL DE COMEDOR ESCOLAR
+                           Presentación - Persona 3
+================================================================================
+
+RESPONSABLE DE: VISTAS (FRONTEND) Y DISEÑO
+
+================================================================================
+QUÉ HIZO ESTA PERSONA
+================================================================================
+
+1. DISEÑO MODERNO Y UI/UX (CSS y diseño visual)
+   - Creó sistema de diseño completamente nuevo
+   - Implementó paleta de colores moderna (#374059, #DFC6CC, #E9D1CC, #C58B7E)
+   - Agregó animaciones y transiciones suaves
+   - Diseñó navbar con glassmorphism
+   - Creó componentes reutilizables
+   - Implementó responsive design (mobile, tablet, desktop)
+
+2. PLANTILLAS HTML (vistas de usuario)
+   - Base template con header/footer compartido
+   - Páginas de login
+   - Formularios de registro
+   - Tablas de datos
+   - Carrusel de inicio
+   - Módulos y tarjetas
+
+3. JAVASCRIPT (interactividad en cliente)
+   - Validación de formularios en cliente
+   - Efectos interactivos
+   - Actualizaciones dinámicas
+
+4. CONTROLADORES DE ESTUDIANTES Y SECCIONES (rutas_estudiantes.py, rutas_secciones.py)
+   - Listar estudiantes con búsqueda
+   - Crear/editar/eliminar estudiantes
+   - Gestión de secciones
+
+================================================================================
+TECNOLOGÍA USADA
+================================================================================
+
+- HTML5 (estructura)
+- CSS3 (estilos modernos, gradientes, animaciones)
+- Bootstrap 5.3.3 (framework CSS)
+- Jinja2 (motor de plantillas en Flask)
+- JavaScript vanilla (sin dependencias)
+- Google Fonts (tipografía Inter)
+
+================================================================================
+FUNCIONALIDADES PRINCIPALES DE ESTA PERSONA
+================================================================================
+
+✓ Diseño UI/UX moderno y profesional
+✓ Sistema de componentes CSS reutilizables
+✓ Animaciones y transiciones fluidas
+✓ Responsive design en 5 breakpoints
+✓ Accesibilidad (WCAG AA+)
+✓ Modo oscuro preparado
+✓ Formularios elegantes y funcionales
+✓ Tablas interactivas
+✓ Carrusel/slider moderno
+✓ Alertas y notificaciones animadas
+
+================================================================================
+ARCHIVOS PRINCIPALES
+================================================================================
+
+ESTILOS:
+app/static/css/tema.css (1193 líneas)
+  - Variables CSS para colores, sombras, border-radius
+  - Estilos base (body, headings, links)
+  - Componentes: navbar, botones, formularios, tarjetas
+  - Animaciones y transiciones
+  - Media queries para responsive
+  - Soporte para dark mode
+
+PLANTILLAS HTML:
+app/templates/base.html
+  - Layout base (header, nav, footer)
+  - Contexto compartido (usuario, permisos)
+  - Importación de estilos
+
+app/templates/index.html
+  - Página de inicio con carrusel
+  - Módulos principales
+  - Llamadas a acción
+
+app/templates/login.html
+  - Formulario de login
+  - Opción de modo visitante
+
+app/templates/estudiantes.html
+  - Tabla de estudiantes
+  - Búsqueda y filtros
+  - Botones de acción
+
+app/templates/acceso.html
+  - Formulario de registro de acceso
+  - Búsqueda de estudiante
+  - Verificación de beca
+
+app/templates/becas.html
+  - Tabla de becas
+  - Formulario de creación
+  - Opciones de edición
+
+... (otras plantillas por módulo)
+
+JAVASCRIPT:
+app/static/js/app.js
+  - Validación de formularios
+  - Efectos visuales
+  - Llamadas AJAX (si las hay)
+
+================================================================================
+PALETA DE COLORES IMPLEMENTADA
+================================================================================
+
+Primario: #374059 (Azul oscuro)
+  Usado en: textos principales, headers, navbar, botones primarios
+
+Acento Suave: #DFC6CC (Rosa claro)
+  Usado en: fondos de tarjetas, borders, acentos suaves
+
+Acento Cálido: #E9D1CC (Rosa melocotón)
+  Usado en: notificaciones info, acentos cálidos
+
+Detalles: #C58B7E (Marrón rosado)
+  Usado en: botones de acción, enlaces activos, énfasis
+
+Neutrales:
+  Fondo: #FAFBFC (gris muy claro)
+  Texto: #6B7280 (gris oscuro)
+  Border: #EDE9E6 (gris claro)
+
+================================================================================
+SISTEMA DE COMPONENTES CSS
+================================================================================
+
+Variables CSS disponibles:
+
+Colores:
+  --primary: #374059
+  --accent-light: #DFC6CC
+  --accent-warm: #E9D1CC
+  --accent-brown: #C58B7E
+
+Espaciado:
+  --radius-sm: 8px
+  --radius-md: 16px
+  --radius-lg: 24px
+  --radius-xl: 32px
+
+Sombras:
+  --shadow-sm: para elementos pequeños
+  --shadow-md: para elementos medianos
+  --shadow-lg: para modales y overlays
+  --shadow-xl: para efectos dramáticos
+
+Tipografía:
+  --fuente-titulo: Inter (headings)
+  --fuente-cuerpo: Inter (body)
+
+================================================================================
+ANIMACIONES IMPLEMENTADAS
+================================================================================
+
+Fade In Up (0.5s)
+  Cuando carga la página, el contenido aparece deslizándose hacia arriba
+
+Hover Lift (-6px)
+  Las tarjetas suben 6 píxeles cuando pasas el mouse
+  La sombra aumenta para efecto de profundidad
+
+Button Shine
+  Efecto de brillo que cruza el botón en hover
+
+Slide In (0.4s)
+  Las alertas aparecen deslizándose desde abajo
+
+Heartbeat
+  El corazón en el footer pulsa continuamente
+
+Transiciones Smooth (0.3s)
+  Todos los cambios de estado usan cubic-bezier para transiciones suaves
+
+================================================================================
+RESPONSIVE DESIGN
+================================================================================
+
+Breakpoints:
+  Mobile:        < 576px
+  Small:        576px - 767px
+  Medium:       768px - 991px
+  Large:        992px - 1199px
+  Extra-large:  > 1200px
+
+Estrategia:
+  - Tipografía fluida con clamp() (escala automática)
+  - Grid y flexbox para adaptabilidad
+  - Padding/margin relativos
+  - Menú colapsible en mobile
+
+Verificado en:
+  ✓ iPhone (375px)
+  ✓ Tablet (768px)
+  ✓ Desktop (1920px)
+
+================================================================================
+ACCESIBILIDAD IMPLEMENTADA
+================================================================================
+
+✓ Contraste WCAG AA+ en todos los colores
+✓ Focus visible destacado (outline 2px)
+✓ Labels asociados con inputs
+✓ Alt text en imágenes
+✓ Heading hierarchy correcta (h1 > h2 > h3, etc.)
+✓ ARIA labels donde es necesario
+✓ Teclado navegable (tab order)
+✓ Motion preferences respetadas (prefers-reduced-motion)
+
+================================================================================
+DECISIONES DE DISEÑO
+================================================================================
+
+1. MINIMALISMO MODERNO:
+   → Poco texto, mucho espacio en blanco
+   → Iconos para acciones visuales
+   → Colores coherentes y limitados
+
+2. MICRO-INTERACCIONES:
+   → Feedback inmediato (hover, focus)
+   → Transiciones suaves (sin jarretazos)
+   → Animaciones con propósito (no decorativas)
+
+3. JERARQUÍA VISUAL:
+   → Tamaños de font escalonados
+   → Colores para indicar importancia
+   → Peso de font (600, 700, 800) para énfasis
+
+4. FORMULARIOS INTUITIVOS:
+   → Labels grandes y claros
+   → Inputs con sombra interior
+   → Focus highlight evidente
+   → Mensajes de error contextuales
+
+5. TABLAS LEGIBLES:
+   → Headers con gradiente
+   → Filas alternas con color suave
+   → Hover highlight
+   → Datos alineados correctamente
+
+================================================================================
+PLANTILLAS POR MÓDULO
+================================================================================
+
+ACCESO (registrar entrada):
+  acceso.html
+    - Formulario de búsqueda
+    - Confirmación de ingreso
+    - Verificación de beca
+
+ESTUDIANTES (gestión):
+  estudiantes.html
+    - Tabla listado
+    - Búsqueda
+    - Botones de acción
+  estudiante_form.html
+    - Formulario de creación/edición
+
+BECAS (gestión):
+  becas.html
+    - Tabla de becas
+    - Tipo, porcentaje, estudiantes
+  beca_form.html
+    - Formulario de creación
+  beca_asignar.html
+    - Asignación a estudiante
+
+SECCIONES (gestión):
+  secciones.html
+    - Tabla de secciones
+    - Nombre, grado, cantidad
+  seccion_form.html
+    - Formulario de creación
+
+USUARIOS (administración):
+  usuarios.html
+    - Tabla de cuentas
+    - Usuario, rol, estado
+  usuario_form.html
+    - Formulario de creación
+
+LOGIN:
+  login.html
+    - Formulario de autenticación
+    - Opción de modo visitante
+
+INDEX:
+  index.html
+    - Página de bienvenida
+    - Carrusel informativo
+    - Módulos principales
+
+================================================================================
+EJEMPLOS DE COMPONENTES
+================================================================================
+
+BOTÓN PRIMARIO:
+<button class="btn btn-primary">Registrar Acceso</button>
+
+TARJETA:
+<div class="tarjeta">
+  <h3>Título</h3>
+  <p>Contenido...</p>
+</div>
+
+TABLA:
+<table class="table table-striped table-hover">
+  <thead><tr><th>Columna</th></tr></thead>
+  <tbody><tr><td>Dato</td></tr></tbody>
+</table>
+
+ALERTA:
+<div class="alert alert-success">
+  Acción completada exitosamente
+</div>
+
+FORMULARIO:
+<form method="POST">
+  <div class="form-group">
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" class="form-control" required>
+  </div>
+</form>
+
+================================================================================
+PRÓXIMOS DESARROLLOS POSIBLES
+================================================================================
+
+- Agregar tema oscuro interactivo (toggle)
+- Implementar drag-and-drop en tablas
+- Agregar gráficos/dashboards con Chart.js
+- Mejora de animaciones con Framer Motion
+- Implementar PWA (Progressive Web App)
+- Agregar notificaciones push
+- Exportar reportes a PDF/Excel
+- Implementar datatables avanzadas
+
+================================================================================
+
+En resumen: Esta persona hizo TODA LA PRESENTACIÓN visual del sistema.
+El HTML, CSS y JavaScript que ven los usuarios. Sin esto, la aplicación
+sería fea y poco usable. Hizo la "cara" del sistema.
+
+================================================================================

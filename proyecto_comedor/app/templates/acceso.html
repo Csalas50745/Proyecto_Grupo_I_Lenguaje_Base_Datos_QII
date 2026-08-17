@@ -1,46 +1,88 @@
 {% extends "base.html" %}
+{% block title %}Control de Acceso · Comedor Escolar{% endblock %}
 {% block content %}
-<h2>Control de Acceso al Comedor</h2>
-<p><a href="{{ url_for('acceso.por_dia') }}">Ver estudiantes ingresados hoy &raquo;</a></p>
-
-<form method="post" class="row g-2 mb-4">
-    <div class="col-md-8">
-        <input type="text" name="busqueda" class="form-control" placeholder="Buscar por carne o nombre" required>
+<div class="bienvenida mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-lg-7">
+            <h1 class="titulo-pagina mb-3">Control de Acceso al Comedor</h1>
+            <p class="mb-0 fs-5">
+                Busque a la estudiante o al estudiante por carné o nombre y registre su ingreso
+                para el almuerzo de hoy.
+            </p>
+        </div>
+        <div class="col-lg-5 text-lg-end">
+            <a href="{{ url_for('acceso.por_dia') }}" class="enlace-dia">Ver los ingresos del día &rarr;</a>
+        </div>
     </div>
-    <div class="col-md-4">
-        <button class="btn btn-primary w-100" type="submit">Buscar</button>
-    </div>
-</form>
+    <form method="post" class="row g-3 mt-2">
+        <div class="col-md-8 col-lg-9">
+            <label class="form-label" for="busqueda">Búsqueda por carné o nombre</label>
+            <input type="text" name="busqueda" id="busqueda" class="form-control form-control-lg"
+                   placeholder="Ejemplo: 2026-0453 o Sofía Méndez" required autofocus>
+        </div>
+        <div class="col-md-4 col-lg-3 d-grid">
+            <button type="submit" class="btn btn-amarillo btn-lg">Buscar estudiante</button>
+        </div>
+    </form>
+</div>
 
 {% if resultado is not none %}
     {% if resultado|length == 0 %}
-        <div class="alert alert-warning">No se encontraron estudiantes.</div>
+    <div class="caja p-5 text-center">
+        <p class="fw-bold mb-1">No se encontró ningún estudiante</p>
+        <p class="texto-suave mb-0">Verifique que el carné o el nombre estén escritos correctamente e intente de nuevo.</p>
+    </div>
     {% else %}
-    <table class="table table-bordered bg-white">
-        <thead>
-            <tr>
-                <th>Carne</th><th>Nombre</th><th>Seccion</th><th>Beca activa</th><th>Ingreso hoy</th><th></th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for e in resultado %}
-            <tr>
-                <td>{{ e.carnet }}</td>
-                <td>{{ e.nombre }} {{ e.primer_apellido }}</td>
-                <td>{{ e.seccion }}</td>
-                <td>{{ "Si" if e.tiene_beca == 1 else "No" }}</td>
-                <td>{{ "Si" if e.ingreso_hoy == 1 else "No" }}</td>
-                <td>
-                    {% if e.tiene_beca == 1 and e.ingreso_hoy == 0 %}
-                    <form method="post" action="{{ url_for('acceso.registrar', id_estudiante=e.id_estudiante) }}">
-                        <button class="btn btn-success btn-sm">Registrar ingreso</button>
-                    </form>
-                    {% endif %}
-                </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <div class="caja">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Carné</th>
+                        <th>Nombre</th>
+                        <th>Sección</th>
+                        <th>Beca activa</th>
+                        <th>Ingreso hoy</th>
+                        <th class="text-end">Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for e in resultado %}
+                    <tr>
+                        <td class="fw-bold">{{ e.carnet }}</td>
+                        <td>{{ e.nombre }} {{ e.primer_apellido }}</td>
+                        <td>{{ e.seccion }}</td>
+                        <td>
+                            {% if e.tiene_beca == 1 %}
+                            <span class="insignia insignia-verde">Sí</span>
+                            {% else %}
+                            <span class="insignia insignia-roja">No</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if e.ingreso_hoy == 1 %}
+                            <span class="insignia insignia-naranja">Ya ingresó</span>
+                            {% else %}
+                            <span class="insignia insignia-gris">Aún no</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end">
+                            {% if e.tiene_beca == 1 and e.ingreso_hoy == 0 and puede_editar %}
+                            <form method="post" action="{{ url_for('acceso.registrar', id_estudiante=e.id_estudiante) }}">
+                                <button type="submit" class="btn btn-accion">Registrar ingreso</button>
+                            </form>
+                            {% elif e.tiene_beca == 1 and e.ingreso_hoy == 1 %}
+                            <span class="texto-suave">Ingreso registrado</span>
+                            {% else %}
+                            <span class="texto-suave">Sin beca activa</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
     {% endif %}
 {% endif %}
 {% endblock %}

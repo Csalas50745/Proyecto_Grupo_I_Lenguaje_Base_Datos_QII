@@ -1,34 +1,77 @@
 {% extends "base.html" %}
+{% block title %}Estudiantes · Comedor Escolar{% endblock %}
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h2>Estudiantes</h2>
-    <a href="{{ url_for('estudiantes.nuevo') }}" class="btn btn-primary">+ Nuevo estudiante</a>
-</div>
-<form method="get" class="row g-2 mb-3">
-    <div class="col-md-8">
-        <input type="text" name="q" value="{{ buscar }}" class="form-control" placeholder="Buscar por carne o nombre">
+<div class="encabezado-pagina">
+    <div>
+        <h1 class="h2 titulo-pagina mb-2">Estudiantes</h1>
+        <p class="texto-suave mb-0">Consulte, busque y administre a los estudiantes del comedor.</p>
     </div>
-    <div class="col-md-2"><button class="btn btn-secondary w-100">Buscar</button></div>
+    {% if puede_editar %}
+    <a href="{{ url_for('estudiantes.nuevo') }}" class="btn btn-primary btn-lg">+ Nuevo estudiante</a>
+    {% endif %}
+</div>
+
+<form method="get" class="row g-3 align-items-end mb-4">
+    <div class="col-md-8 col-lg-9">
+        <label class="form-label" for="q">Búsqueda</label>
+        <input type="text" name="q" id="q" value="{{ buscar }}" class="form-control form-control-lg"
+               placeholder="Busque por carné, nombre o apellido">
+    </div>
+    <div class="col-md-4 col-lg-3 d-grid">
+        <button type="submit" class="btn btn-primary btn-lg">Buscar</button>
+    </div>
 </form>
-<table class="table table-bordered bg-white">
-    <thead><tr><th>Carne</th><th>Nombre completo</th><th>Seccion</th><th>Estado</th><th></th></tr></thead>
-    <tbody>
-        {% for e in estudiantes %}
-        <tr>
-            <td>{{ e.carnet }}</td>
-            <td>{{ e.nombre }} {{ e.primer_apellido }} {{ e.segundo_apellido or '' }}</td>
-            <td>{{ e.seccion }}</td>
-            <td>{{ e.estado }}</td>
-            <td>
-                <form method="post" action="{{ url_for('estudiantes.eliminar', id_estudiante=e.id_estudiante) }}"
-                      onsubmit="return confirm('¿Eliminar este estudiante?');">
-                    <button class="btn btn-danger btn-sm">Eliminar</button>
-                </form>
-            </td>
-        </tr>
-        {% else %}
-        <tr><td colspan="5" class="text-center">No hay estudiantes registrados.</td></tr>
-        {% endfor %}
-    </tbody>
-</table>
+
+{% if buscar %}
+<p class="texto-suave mb-3">
+    Resultados para &laquo;{{ buscar }}&raquo;.
+    <a href="{{ url_for('estudiantes.listar') }}">Limpiar búsqueda</a>.
+</p>
+{% endif %}
+
+<div class="caja">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Carné</th>
+                    <th>Nombre completo</th>
+                    <th>Sección</th>
+                    <th>Estado</th>
+                    {% if puede_editar %}<th class="text-end">Acciones</th>{% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for e in estudiantes %}
+                <tr>
+                    <td class="fw-bold">{{ e.carnet }}</td>
+                    <td>{{ e.nombre }} {{ e.primer_apellido }} {{ e.segundo_apellido or '' }}</td>
+                    <td>{{ e.seccion }}</td>
+                    <td><span class="insignia insignia-gris">{{ e.estado }}</span></td>
+                    {% if puede_editar %}
+                    <td class="text-end">
+                        <form method="post" action="{{ url_for('estudiantes.eliminar', id_estudiante=e.id_estudiante) }}"
+                              class="d-inline"
+                              onsubmit="return confirm('¿Eliminar este estudiante? Esta acción no se puede deshacer.');">
+                            <button type="submit" class="btn btn-peligro btn-sm">Eliminar</button>
+                        </form>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="{{ 5 if puede_editar else 4 }}" class="text-center py-5">
+                        {% if buscar %}
+                        <p class="fw-bold mb-1">No se encontraron resultados</p>
+                        <p class="texto-suave mb-0">Ningún estudiante coincide con &laquo;{{ buscar }}&raquo;.</p>
+                        {% else %}
+                        <p class="texto-suave mb-0">Aún no hay estudiantes registrados.{% if puede_editar %} Use el botón &laquo;Nuevo estudiante&raquo; para comenzar.{% endif %}</p>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
 {% endblock %}

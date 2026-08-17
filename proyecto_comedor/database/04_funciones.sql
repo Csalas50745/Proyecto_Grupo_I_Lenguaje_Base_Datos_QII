@@ -78,15 +78,45 @@ END FN_NOMBRE_COMPLETO_ESTUDIANTE;
 /
 
 
+-- Calcula el resguardo (hash) de una contrasena con SHA-256.
+-- Las contrasenas NUNCA se guardan legibles en la tabla USUARIO: se guarda
+-- este resultado, que son 64 caracteres hexadecimales.
+-- El nombre de usuario se mezcla con la contrasena antes de resumirla, de modo
+-- que dos personas con la misma contrasena no terminen con el mismo resguardo.
+CREATE OR REPLACE FUNCTION FN_HASH_CONTRASENA(p_nombre_usuario IN VARCHAR2,
+                                              p_contrasena IN VARCHAR2)
+RETURN VARCHAR2
+IS
+    v_resguardo VARCHAR2(64);
+BEGIN
+    -- STANDARD_HASH solo existe en SQL, no se puede llamar directo desde
+    -- PL/SQL; por eso se invoca con un SELECT sobre DUAL.
+    SELECT RAWTOHEX(
+               STANDARD_HASH(LOWER(TRIM(p_nombre_usuario)) || ':' || p_contrasena, 'SHA256')
+           )
+      INTO v_resguardo
+      FROM DUAL;
+
+    RETURN v_resguardo;
+END FN_HASH_CONTRASENA;
+/
+
+
+-- Valida las credenciales de una cuenta.
+-- Devuelve el id_usuario si la contrasena coincide y la cuenta esta ACTIVA;
+-- devuelve 0 en cualquier otro caso (usuario inexistente, contrasena errada
+-- o cuenta inactiva).
 CREATE OR REPLACE FUNCTION FN_VALIDAR_LOGIN(p_usuario IN VARCHAR2, p_contrasena IN VARCHAR2)
 RETURN NUMBER
 IS
     v_id_usuario NUMBER;
 BEGIN
-    SELECT id_usuario INTO v_id_usuario
-    FROM USUARIO
-    WHERE nombre_usuario = p_usuario
-      AND contrasena = p_contrasena;
+    SELECT u.id_usuario INTO v_id_usuario
+    FROM USUARIO u
+    JOIN ESTADO es ON es.id_estado = u.id_estado
+    WHERE UPPER(u.nombre_usuario) = UPPER(TRIM(p_usuario))
+      AND u.contrasena = FN_HASH_CONTRASENA(u.nombre_usuario, p_contrasena)
+      AND UPPER(es.nombre_estado) = 'ACTIVO';
 
     RETURN v_id_usuario;
 EXCEPTION

@@ -1,14 +1,42 @@
 {% extends "base.html" %}
+{% block title %}Nueva beca · Comedor Escolar{% endblock %}
 {% block content %}
-<h2>Nueva beca</h2>
-<form method="post" class="bg-white p-4 rounded shadow-sm">
-    <div class="row g-3">
-        <div class="col-md-6"><label class="form-label">Tipo de beca</label><input name="tipo_beca" class="form-control" required></div>
-        <div class="col-md-6"><label class="form-label">Porcentaje de beneficio</label><input type="number" step="0.01" name="porcentaje" class="form-control" required></div>
-        <div class="col-md-12"><label class="form-label">Descripcion</label><textarea name="descripcion" class="form-control"></textarea></div>
-        <div class="col-md-6"><label class="form-label">Fecha inicio</label><input type="date" name="fecha_inicio" class="form-control" required></div>
-        <div class="col-md-6"><label class="form-label">Fecha fin (opcional)</label><input type="date" name="fecha_fin" class="form-control"></div>
+<div class="encabezado-pagina">
+    <div>
+        <h1 class="h2 titulo-pagina mb-2">Nueva beca</h1>
+        <p class="texto-suave mb-0">Defina un tipo de beca alimentaria y su porcentaje de beneficio.</p>
     </div>
-    <button class="btn btn-primary mt-3" type="submit">Guardar</button>
+    <a href="{{ url_for('becas.listar') }}" class="btn btn-outline-primary">Volver a becas</a>
+</div>
+
+<form method="post" class="tarjeta tarjeta-formulario">
+    <div class="row g-4">
+        <div class="col-md-6">
+            <label class="form-label" for="tipo_beca">Tipo de beca</label>
+            <input id="tipo_beca" name="tipo_beca" class="form-control" required autofocus>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="porcentaje">Porcentaje de beneficio</label>
+            <input type="number" step="0.01" id="porcentaje" name="porcentaje" class="form-control" required
+                   placeholder="Ejemplo: 75.00">
+        </div>
+        <div class="col-md-12">
+            <label class="form-label" for="descripcion">Descripción</label>
+            <textarea id="descripcion" name="descripcion" class="form-control" rows="3"
+                      placeholder="Describa en qué consiste el beneficio"></textarea>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="fecha_inicio">Fecha de inicio</label>
+            <input type="date" id="fecha_inicio" name="fecha_inicio" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="fecha_fin">Fecha de fin (opcional)</label>
+            <input type="date" id="fecha_fin" name="fecha_fin" class="form-control">
+        </div>
+    </div>
+    <div class="mt-4 d-flex gap-2 flex-wrap">
+        <button type="submit" class="btn btn-primary btn-lg">Guardar beca</button>
+        <a href="{{ url_for('becas.listar') }}" class="btn btn-outline-secondary btn-lg">Cancelar</a>
+    </div>
 </form>
 {% endblock %}

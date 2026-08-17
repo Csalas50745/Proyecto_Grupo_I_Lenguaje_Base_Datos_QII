@@ -1,27 +1,51 @@
 {% extends "base.html" %}
+{% block title %}Becas · Comedor Escolar{% endblock %}
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h2>Becas</h2>
+<div class="encabezado-pagina">
     <div>
-        <a href="{{ url_for('becas.asignar') }}" class="btn btn-outline-primary">Asignar a estudiante</a>
-        <a href="{{ url_for('becas.nueva') }}" class="btn btn-primary">+ Nueva beca</a>
+        <h1 class="h2 titulo-pagina mb-2">Becas</h1>
+        <p class="texto-suave mb-0">Administre los tipos de beca alimentaria y su vigencia.</p>
+    </div>
+    {% if puede_editar %}
+    <div class="d-flex gap-2 flex-wrap">
+        <a href="{{ url_for('becas.asignar') }}" class="btn btn-outline-primary btn-lg">Asignar a estudiante</a>
+        <a href="{{ url_for('becas.nueva') }}" class="btn btn-primary btn-lg">+ Nueva beca</a>
+    </div>
+    {% endif %}
+</div>
+
+<div class="caja">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Tipo de beca</th>
+                    <th>Porcentaje de beneficio</th>
+                    <th>Inicio</th>
+                    <th>Fin</th>
+                    <th>Estado</th>
+                    <th class="text-end">Días restantes</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in becas %}
+                <tr>
+                    <td class="fw-bold">{{ b.tipo_beca }}</td>
+                    <td>{{ b.porcentaje_beneficio }}%</td>
+                    <td>{{ b.fecha_inicio }}</td>
+                    <td>{{ b.fecha_fin or 'Sin límite' }}</td>
+                    <td><span class="insignia insignia-gris">{{ b.estado }}</span></td>
+                    <td class="text-end"><span class="insignia insignia-naranja">{{ b.dias_restantes }}</span></td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center py-5">
+                        <p class="texto-suave mb-0">Aún no hay becas registradas.{% if puede_editar %} Use el botón &laquo;Nueva beca&raquo; para comenzar.{% endif %}</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
     </div>
 </div>
-<table class="table table-bordered bg-white">
-    <thead><tr><th>Tipo</th><th>Porcentaje</th><th>Inicio</th><th>Fin</th><th>Estado</th><th>Dias restantes</th></tr></thead>
-    <tbody>
-        {% for b in becas %}
-        <tr>
-            <td>{{ b.tipo_beca }}</td>
-            <td>{{ b.porcentaje_beneficio }}%</td>
-            <td>{{ b.fecha_inicio }}</td>
-            <td>{{ b.fecha_fin or 'Sin limite' }}</td>
-            <td>{{ b.estado }}</td>
-            <td>{{ b.dias_restantes }}</td>
-        </tr>
-        {% else %}
-        <tr><td colspan="6" class="text-center">No hay becas registradas.</td></tr>
-        {% endfor %}
-    </tbody>
-</table>
 {% endblock %}

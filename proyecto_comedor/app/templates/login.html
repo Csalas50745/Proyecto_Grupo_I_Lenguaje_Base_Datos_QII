@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% set pantalla_de_acceso = true %}
+{% block title %}Ingreso al sistema · Comedor Escolar{% endblock %}
+{% block content %}
+<div class="ingreso-sesion">
+    <div class="tarjeta tarjeta-sesion">
+        <span class="sello sello-centro" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+                <path d="M12 20.5S3.5 15 3.5 9.2C3.5 6 6 4 8.6 4c1.6 0 2.7.8 3.4 1.9C12.7 4.8 13.8 4 15.4 4 18 4 20.5 6 20.5 9.2 20.5 15 12 20.5 12 20.5z"
+                      fill="#FDEDDE" stroke="#FDEDDE"/>
+            </svg>
+        </span>
+        <h1 class="h3 text-center mb-1">Control de acceso al comedor</h1>
+        <p class="texto-suave text-center mb-4">Entre con la cuenta que le asignaron.</p>
+
+        <form method="post" action="{{ url_for('general.login') }}">
+            <label class="form-label" for="nombre_usuario">Usuario</label>
+            <input type="text" id="nombre_usuario" name="nombre_usuario"
+                   class="form-control form-control-lg"
+                   value="{{ nombre_usuario|default('', true) }}"
+                   placeholder="Su nombre de usuario"
+                   autocomplete="username" required autofocus>
+
+            <label class="form-label mt-3" for="contrasena">Contraseña</label>
+            <input type="password" id="contrasena" name="contrasena"
+                   class="form-control form-control-lg"
+                   placeholder="Su contraseña"
+                   autocomplete="current-password" required>
+
+            <button type="submit" class="btn btn-primary btn-lg w-100 mt-4">Entrar al sistema</button>
+        </form>
+
+        <div class="separador-acceso"><span>o</span></div>
+
+        <form method="post" action="{{ url_for('general.entrar_visitante') }}">
+            <button type="submit" class="btn btn-outline-secondary btn-lg w-100">Continuar como visitante</button>
+        </form>
+        <p class="texto-suave text-center mb-0 mt-3 nota-visitante">
+            El modo visitante permite conocer el sistema: muestra secciones, becas
+            e ingresos del día. No permite registrar ni modificar información, y no
+            muestra los datos personales de los estudiantes.
+        </p>
+    </div>
+</div>
+{% endblock %}

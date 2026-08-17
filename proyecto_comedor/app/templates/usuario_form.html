@@ -1,20 +1,42 @@
 {% extends "base.html" %}
+{% block title %}Nuevo usuario · Comedor Escolar{% endblock %}
 {% block content %}
-<h2>Nuevo usuario</h2>
-<form method="post" class="bg-white p-4 rounded shadow-sm">
-    <div class="row g-3">
-        <div class="col-md-4"><label class="form-label">Usuario</label><input name="nombre_usuario" class="form-control" required></div>
-        <div class="col-md-4"><label class="form-label">Correo</label><input type="email" name="correo" class="form-control" required></div>
-        <div class="col-md-4"><label class="form-label">Contraseña</label><input type="password" name="contrasena" class="form-control" required></div>
+<div class="encabezado-pagina">
+    <div>
+        <h1 class="h2 titulo-pagina mb-2">Nuevo usuario</h1>
+        <p class="texto-suave mb-0">Cree la cuenta de acceso y asigne el rol correspondiente.</p>
+    </div>
+    <a href="{{ url_for('usuarios.listar') }}" class="btn btn-outline-primary">Volver a usuarios</a>
+</div>
+
+<form method="post" class="tarjeta tarjeta-formulario">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <label class="form-label" for="nombre_usuario">Usuario</label>
+            <input id="nombre_usuario" name="nombre_usuario" class="form-control" required autofocus>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="correo">Correo</label>
+            <input type="email" id="correo" name="correo" class="form-control" required
+                   placeholder="nombre@correo.com">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="contrasena">Contraseña</label>
+            <input type="password" id="contrasena" name="contrasena" class="form-control" required>
+        </div>
         <div class="col-md-6">
-            <label class="form-label">Rol</label>
-            <select name="id_rol" class="form-select" required>
+            <label class="form-label" for="id_rol">Rol</label>
+            <select id="id_rol" name="id_rol" class="form-select" required>
+                <option value="" selected disabled>Elija el rol</option>
                 {% for r in roles %}
                 <option value="{{ r.id_rol }}">{{ r.nombre_rol }}</option>
                 {% endfor %}
             </select>
         </div>
     </div>
-    <button class="btn btn-primary mt-3" type="submit">Guardar</button>
+    <div class="mt-4 d-flex gap-2 flex-wrap">
+        <button type="submit" class="btn btn-primary btn-lg">Guardar usuario</button>
+        <a href="{{ url_for('usuarios.listar') }}" class="btn btn-outline-secondary btn-lg">Cancelar</a>
+    </div>
 </form>
 {% endblock %}

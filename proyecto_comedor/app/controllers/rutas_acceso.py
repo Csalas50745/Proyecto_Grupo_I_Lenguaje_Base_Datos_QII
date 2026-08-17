@@ -5,6 +5,7 @@ from datetime import date, datetime
 
 from flask import Blueprint, render_template, request, redirect, url_for, flash
 
+from .. import seguridad
 from ..models import acceso, estudiante
 
 acceso_bp = Blueprint("acceso", __name__)
@@ -22,7 +23,13 @@ def control():
 
 @acceso_bp.route("/acceso/registrar/<int:id_estudiante>", methods=["POST"])
 def registrar(id_estudiante):
-    id_usuario_sesion = 1  # TODO: reemplazar por el usuario autenticado en sesion
+    # ACCESO_COMEDOR.id_usuario queda como registro de quien autorizo el ingreso,
+    # asi que tiene que ser la cuenta en sesion y no un numero fijo.
+    id_usuario_sesion = seguridad.id_usuario_actual()
+    if id_usuario_sesion is None:
+        flash("Debe iniciar sesión con su cuenta para registrar ingresos.", "danger")
+        return redirect(url_for("general.login"))
+
     try:
         acceso.registrar(
             id_estudiante, id_usuario_sesion, "Ingreso registrado desde interfaz web",

@@ -1,0 +1,139 @@
+================================================================================
+                    SISTEMA DE CONTROL DE COMEDOR ESCOLAR
+                           Presentación - Persona 1
+================================================================================
+
+RESPONSABLE DE: BASE DE DATOS Y CONEXIÓN
+
+================================================================================
+QUÉ HIZO ESTA PERSONA
+================================================================================
+
+1. CONFIGURACIÓN DE CONEXIÓN A ORACLE (app/db.py)
+   - Implementó la conexión a Oracle Autonomous Database en la nube
+   - Configuró el wallet de seguridad para conexiones cifradas
+   - Creó manejo de variables de entorno (.env) para credenciales
+   - Implementó validación de configuración antes de conectar
+   - Creó funciones para ejecutar procedimientos almacenados
+
+2. MANEJO DE SESIONES Y SEGURIDAD (app/seguridad.py)
+   - Implementó control de acceso: usuario, operador, visitante
+   - Creó validación de permisos por ruta HTTP
+   - Implementó cookies de sesión con identidad del usuario
+   - Definió qué puede ver cada rol (política de acceso)
+
+3. INICIALIZACIÓN DE LA APLICACIÓN (app/__init__.py)
+   - Configuró Flask como framework web
+   - Registró todos los controladores (blueprints)
+   - Implementó middleware de protección antes de cada petición
+   - Inyectó variables de contexto en todas las plantillas
+
+4. MODELOS DE DATOS - ARQUITECTURA BASE
+   - Base para todos los modelos (conexión a base de datos)
+   - Cada modelo llama procedimientos almacenados PL/SQL
+   - No hay SQL directo: todo por stored procedures
+
+================================================================================
+TECNOLOGÍA USADA
+================================================================================
+
+- Python 3.9+
+- Flask (micro-framework web)
+- oracledb (driver Oracle)
+- python-dotenv (variables de entorno)
+- Sesiones Flask (seguridad)
+
+================================================================================
+FUNCIONALIDADES PRINCIPALES DE ESTA PERSONA
+================================================================================
+
+✓ Conexión segura a Oracle Cloud
+✓ Validación de credenciales
+✓ Control de acceso por rol (3 niveles: admin, operador, visitante)
+✓ Protección de rutas HTTP
+✓ Gestión de sesiones
+✓ Inyección de contexto en plantillas
+✓ Llamadas a procedimientos almacenados
+✓ Manejo de errores de conexión
+
+================================================================================
+ARCHIVOS PRINCIPALES
+================================================================================
+
+app/db.py
+  - Conexión a Oracle
+  - Funciones para ejecutar procedimientos
+  - Validación de configuración
+
+app/seguridad.py
+  - Política de acceso por rol
+  - Validación de sesiones
+  - Permisos por endpoint
+
+app/__init__.py
+  - Factory de Flask
+  - Registro de blueprints
+  - Middleware de protección
+
+================================================================================
+DECISIONES DE DISEÑO
+================================================================================
+
+1. THIN CLIENT: La aplicación Python NO tiene lógica de negocio
+   → Toda la lógica vive en paquetes PL/SQL en Oracle
+   → Python solo coordina requests, responde, renderiza HTML
+
+2. SEGURIDAD EN CAPAS:
+   → Capa 1: Validación en Python (middleware)
+   → Capa 2: Validación en Oracle (triggers y procedimientos)
+   → Capa 3: Contraseñas hasheadas con SHA-256
+
+3. ACCESO FLEXIBLE:
+   → Usuarios con cuenta: acceso completo según rol
+   → Operadores: acceso a todo
+   → Visitantes: acceso solo lectura (consultas)
+
+================================================================================
+CÓMO FUNCIONA LA CONEXIÓN
+================================================================================
+
+1. El archivo .env contiene credenciales
+2. db.py carga el wallet de Oracle (cifrado)
+3. Cada modelo hereda de una clase base que conecta
+4. Los modelos NO escriben SQL, solo llaman procedimientos
+5. Oracle devuelve datos, Python renderiza en HTML
+
+Ejemplo:
+  db.call_proc_cursor("PKG_ESTUDIANTE.sp_listar", [])
+  → Oracle ejecuta el procedimiento
+  → Devuelve un cursor con datos
+  → Python lo renderiza en tabla HTML
+
+================================================================================
+SEGURIDAD IMPLEMENTADA
+================================================================================
+
+✓ Contraseñas hasheadas en Oracle (SHA-256)
+✓ Wallet de conexión cifrado
+✓ Sessions con identidad del usuario
+✓ Validación de permisos en CADA petición
+✓ Control de acceso por rol
+✓ Sanitización de entrada
+✓ Protección contra acceso no autorizado
+
+================================================================================
+PRÓXIMOS DESARROLLOS POSIBLES
+================================================================================
+
+- Implementar 2FA (autenticación de dos factores)
+- Agregar audit log de todas las acciones
+- Implementar SSO (Single Sign-On) con LDAP
+- Mejorar validación de entrada con JSON Schema
+- Agregar rate limiting para rutas críticas
+
+================================================================================
+
+En resumen: Esta persona hizo todo lo relacionado con la BASE DE DATOS,
+la SEGURIDAD y la CONFIGURACIÓN de la aplicación. Sin esto, nada funcionaría.
+
+================================================================================

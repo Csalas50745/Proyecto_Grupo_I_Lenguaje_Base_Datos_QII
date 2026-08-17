@@ -1,12 +1,32 @@
 {% extends "base.html" %}
+{% block title %}Nueva sección · Comedor Escolar{% endblock %}
 {% block content %}
-<h2>Nueva seccion</h2>
-<form method="post" class="bg-white p-4 rounded shadow-sm">
-    <div class="row g-3">
-        <div class="col-md-4"><label class="form-label">Nivel</label><input name="nivel" class="form-control" required></div>
-        <div class="col-md-4"><label class="form-label">Grupo</label><input name="grupo" class="form-control" required></div>
-        <div class="col-md-4"><label class="form-label">Año lectivo</label><input type="number" name="anio" class="form-control" value="2026" required></div>
+<div class="encabezado-pagina">
+    <div>
+        <h1 class="h2 titulo-pagina mb-2">Nueva sección</h1>
+        <p class="texto-suave mb-0">Registre un nivel y grupo para el año lectivo en curso.</p>
     </div>
-    <button class="btn btn-primary mt-3" type="submit">Guardar</button>
+    <a href="{{ url_for('secciones.listar') }}" class="btn btn-outline-primary">Volver a secciones</a>
+</div>
+
+<form method="post" class="tarjeta tarjeta-formulario">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <label class="form-label" for="nivel">Nivel</label>
+            <input id="nivel" name="nivel" class="form-control" required autofocus>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="grupo">Grupo</label>
+            <input id="grupo" name="grupo" class="form-control" required>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="anio">Año lectivo</label>
+            <input type="number" id="anio" name="anio" class="form-control" value="2026" required>
+        </div>
+    </div>
+    <div class="mt-4 d-flex gap-2 flex-wrap">
+        <button type="submit" class="btn btn-primary btn-lg">Guardar sección</button>
+        <a href="{{ url_for('secciones.listar') }}" class="btn btn-outline-secondary btn-lg">Cancelar</a>
+    </div>
 </form>
 {% endblock %}

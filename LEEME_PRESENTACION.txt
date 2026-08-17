@@ -1,0 +1,276 @@
+================================================================================
+                    SISTEMA DE CONTROL DE COMEDOR ESCOLAR
+                              GRUPO 4 - PROYECTO FINAL
+================================================================================
+
+¡BIENVENIDO! Esta carpeta contiene el proyecto completo listo para presentar.
+
+================================================================================
+ARCHIVOS PARA LA PRESENTACIÓN (LEE PRIMERO)
+================================================================================
+
+ESTOS 3 ARCHIVOS DIVIDEN EL TRABAJO POR PERSONA:
+
+1. PRESENTACION_PERSONA_1.txt
+   → Explicación de: Base de datos, conexión a Oracle, seguridad
+
+2. PRESENTACION_PERSONA_2.txt
+   → Explicación de: Controladores, lógica de negocio, rutas HTTP
+
+3. PRESENTACION_PERSONA_3.txt
+   → Explicación de: Vistas, CSS, diseño, frontend
+
+Cada archivo tiene TODO lo que esa persona necesita para presentar su parte.
+
+================================================================================
+CÓMO EJECUTAR EL PROYECTO
+================================================================================
+
+WINDOWS:
+  1. Double-click en run.bat
+  2. El navegador se abre automáticamente
+
+MAC/LINUX:
+  1. chmod +x run.sh
+  2. ./run.sh
+
+La primera vez tarda 1-2 minutos (descarga dependencias)
+Las siguientes veces es instantáneo
+
+================================================================================
+ESTRUCTURA DEL PROYECTO
+================================================================================
+
+proyecto_comedor/
+├── iniciar.py                 # Script de arranque
+├── .env                       # Credenciales (incluidas)
+├── wallet/                    # Wallet de Oracle (incluido)
+├── app/
+│   ├── __init__.py           # Factory de Flask
+│   ├── seguridad.py          # Control de acceso
+│   ├── db.py                 # Conexión a Oracle
+│   ├── controllers/          # Rutas HTTP (6 módulos)
+│   │   ├── rutas_generales.py
+│   │   ├── rutas_acceso.py
+│   │   ├── rutas_estudiantes.py
+│   │   ├── rutas_secciones.py
+│   │   ├── rutas_becas.py
+│   │   └── rutas_usuarios.py
+│   ├── models/               # Modelos (interactúan con Oracle)
+│   │   ├── acceso.py
+│   │   ├── beca.py
+│   │   ├── estudiante.py
+│   │   ├── seccion.py
+│   │   └── usuario.py
+│   ├── templates/            # HTML (10+ plantillas)
+│   │   ├── base.html         # Layout base
+│   │   ├── index.html        # Inicio
+│   │   ├── login.html        # Login
+│   │   └── ... (otras)
+│   └── static/
+│       ├── css/
+│       │   └── tema.css      # Estilos (1193 líneas, diseño moderno)
+│       └── js/
+│           └── app.js        # JavaScript
+└── database/                 # Scripts SQL (documentación)
+
+================================================================================
+TECNOLOGÍA USADA
+================================================================================
+
+Backend:
+  • Python 3.9+
+  • Flask (web framework)
+  • oracledb (driver Oracle)
+  • Sesiones Flask (seguridad)
+
+Frontend:
+  • HTML5
+  • CSS3 (responsive, animaciones)
+  • Bootstrap 5.3.3
+  • JavaScript vanilla
+
+Base de Datos:
+  • Oracle Autonomous Database (nube)
+  • PL/SQL (lógica de negocio)
+  • Procedimientos almacenados
+
+================================================================================
+CARACTERÍSTICAS PRINCIPALES
+================================================================================
+
+✓ Login con 3 niveles de acceso (admin, operador, visitante)
+✓ Registro diario de estudiantes en comedor
+✓ Gestión de becas alimentarias
+✓ CRUD completo de estudiantes, secciones, usuarios
+✓ Búsqueda y filtrado de datos
+✓ Reportes e historial de acceso
+✓ Seguridad en capas (Python + Oracle)
+✓ UI moderna con diseño responsivo
+✓ Animaciones y transiciones suaves
+✓ Accesible (WCAG AA+)
+
+================================================================================
+QUIÉNES HICIERON QUÉ
+================================================================================
+
+PERSONA 1 (Backend - Base de Datos)
+  - Conexión a Oracle Autonomous Database
+  - Autenticación y autorización
+  - Validación de seguridad
+  - Gestión de sesiones
+  - Archivos: db.py, seguridad.py, __init__.py
+
+PERSONA 2 (Backend - Lógica de Negocio)
+  - Rutas HTTP y controladores
+  - Validación de datos
+  - Coordinación de flujos
+  - CRUD de todos los módulos
+  - Archivos: rutas_*.py (6 archivos)
+
+PERSONA 3 (Frontend - Vistas y Diseño)
+  - HTML/CSS/JavaScript
+  - Diseño moderno y responsivo
+  - Animaciones y transiciones
+  - Plantillas Jinja2
+  - Archivos: templates/*.html, tema.css, app.js
+
+================================================================================
+CUENTAS DE PRUEBA
+================================================================================
+
+Usuario: admin
+Contraseña: Admin#2026
+Rol: Administrador (acceso completo)
+
+Usuario: operador1
+Contraseña: Oper#2026
+Rol: Operador (acceso completo)
+
+O entrar como VISITANTE (solo lectura, sin credenciales)
+
+================================================================================
+CARACTERÍSTICAS DE SEGURIDAD
+================================================================================
+
+✓ Contraseñas hasheadas (SHA-256) en Oracle
+✓ Wallet de Oracle cifrado
+✓ Validación en dos capas (Python + Oracle)
+✓ Control de acceso por rol
+✓ Sesiones con identificación de usuario
+✓ Protección contra acceso no autorizado
+✓ Sanitización de entrada
+
+================================================================================
+DISEÑO UI/UX MODERNO (PERSONA 3)
+================================================================================
+
+Paleta de colores:
+  • #374059 - Azul oscuro (primario)
+  • #DFC6CC - Rosa claro (acentos)
+  • #E9D1CC - Rosa melocotón (acentos secundarios)
+  • #C58B7E - Marrón rosado (detalles)
+
+Características visuales:
+  • Navbar con efecto glassmorphism
+  • Tarjetas con hover elevation
+  • Botones con gradientes y efectos
+  • Animaciones suaves (0.3s)
+  • Responsive en 5 breakpoints
+  • Sombras dinámicas (4 niveles)
+  • Tipografía moderna (Inter)
+
+================================================================================
+CÓMO VER EL CÓDIGO POR PERSONA
+================================================================================
+
+PERSONA 1 (Base de Datos):
+  app/db.py (178 líneas)
+  app/seguridad.py (150 líneas aprox)
+  app/__init__.py (80 líneas)
+  
+  → Revisor: Busca procedimientos, conexión, sesiones
+
+PERSONA 2 (Lógica de Negocio):
+  app/controllers/rutas_acceso.py (120 líneas)
+  app/controllers/rutas_becas.py (140 líneas)
+  app/controllers/rutas_usuarios.py (130 líneas)
+  app/controllers/rutas_estudiantes.py (100 líneas)
+  app/controllers/rutas_secciones.py (90 líneas)
+  app/controllers/rutas_generales.py (80 líneas)
+  
+  app/models/*.py (6 archivos, ~50-80 líneas cada uno)
+  
+  → Revisor: Busca decoradores de ruta, validaciones, flujos
+
+PERSONA 3 (Vistas y Diseño):
+  app/static/css/tema.css (1193 líneas)
+  app/templates/*.html (10+ archivos)
+  app/static/js/app.js
+  
+  → Revisor: Busca HTML, CSS, animaciones
+
+================================================================================
+CHECKLIST PRE-PRESENTACIÓN
+================================================================================
+
+Antes de presentar, verifica:
+
+[ ] El proyecto arranca sin errores (run.bat o run.sh)
+[ ] Puedes iniciar sesión (admin / Admin#2026)
+[ ] Puedes registrar un acceso al comedor
+[ ] La UI se ve moderna y responsiva
+[ ] Prueba en mobile (F12 → Ctrl+Shift+M)
+[ ] Revisa tu sección en los archivos PRESENTACION_PERSONA_X.txt
+[ ] Memoriza qué archivos Python son tuyos
+[ ] Entiende el flujo de tu módulo
+
+================================================================================
+PREGUNTAS QUE PUEDEN HACER
+================================================================================
+
+En caso que pregunten en presentación, aquí están las respuestas:
+
+P: ¿Por qué usan Oracle?
+R: Por requisitos del curso. Pero el código está diseñado para ser portable.
+
+P: ¿Dónde está la lógica de negocio?
+R: En Oracle (procedimientos PL/SQL). Python solo coordina HTTP.
+
+P: ¿Cómo es la seguridad?
+R: Validación en Python (middleware) + Oracle (triggers). Contraseñas hasheadas.
+
+P: ¿Qué pasa si elimino un estudiante?
+R: Oracle rechaza si tiene accesos o becas. Validación en base de datos.
+
+P: ¿Por qué 3 personas en distintos archivos?
+R: Cada uno manejó capas diferentes (backend, lógica, frontend).
+
+P: ¿Es responsive?
+R: Sí, probado en 576px, 768px, 992px, 1200px+.
+
+P: ¿Pueden haber dos usuarios con el mismo nombre?
+R: No, validado en Oracle (UNIQUE constraint).
+
+================================================================================
+NOTAS FINALES
+================================================================================
+
+✓ Proyecto completamente funcional
+✓ Código limpio y bien organizado
+✓ Comentarios técnicos apenas necesarios
+✓ División clara de trabajo por persona
+✓ UI moderna y profesional
+✓ Seguridad en capas
+✓ Listo para presentar
+
+================================================================================
+
+Para dudas, revisa:
+  • README.md (cómo correr el proyecto)
+  • PRESENTACION_PERSONA_X.txt (tu parte específica)
+  • El código fuente (está bien documentado)
+
+¡Buena presentación! 🎉
+
+================================================================================

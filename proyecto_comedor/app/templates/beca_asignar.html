@@ -1,26 +1,43 @@
 {% extends "base.html" %}
+{% block title %}Asignar beca · Comedor Escolar{% endblock %}
 {% block content %}
-<h2>Asignar beca a estudiante</h2>
-<form method="post" class="bg-white p-4 rounded shadow-sm">
-    <div class="row g-3">
+<div class="encabezado-pagina">
+    <div>
+        <h1 class="h2 titulo-pagina mb-2">Asignar beca a estudiante</h1>
+        <p class="texto-suave mb-0">Seleccione a quién otorga el beneficio y qué tipo de beca corresponde.</p>
+    </div>
+    <a href="{{ url_for('becas.listar') }}" class="btn btn-outline-primary">Volver a becas</a>
+</div>
+
+<form method="post" class="tarjeta tarjeta-formulario">
+    <div class="row g-4">
         <div class="col-md-6">
-            <label class="form-label">Estudiante</label>
-            <select name="id_estudiante" class="form-select" required>
+            <label class="form-label" for="id_estudiante">Estudiante</label>
+            <select id="id_estudiante" name="id_estudiante" class="form-select" required>
+                <option value="" selected disabled>Elija el estudiante</option>
                 {% for e in estudiantes %}
-                <option value="{{ e.id_estudiante }}">{{ e.carnet }} - {{ e.nombre }} {{ e.primer_apellido }}</option>
+                <option value="{{ e.id_estudiante }}">{{ e.carnet }} &ndash; {{ e.nombre }} {{ e.primer_apellido }}</option>
                 {% endfor %}
             </select>
         </div>
         <div class="col-md-6">
-            <label class="form-label">Beca</label>
-            <select name="id_beca" class="form-select" required>
+            <label class="form-label" for="id_beca">Beca</label>
+            <select id="id_beca" name="id_beca" class="form-select" required>
+                <option value="" selected disabled>Elija la beca</option>
                 {% for b in becas %}
                 <option value="{{ b.id_beca }}">{{ b.tipo_beca }} ({{ b.porcentaje_beneficio }}%)</option>
                 {% endfor %}
             </select>
         </div>
-        <div class="col-md-12"><label class="form-label">Observaciones</label><textarea name="observaciones" class="form-control"></textarea></div>
+        <div class="col-md-12">
+            <label class="form-label" for="observaciones">Observaciones</label>
+            <textarea id="observaciones" name="observaciones" class="form-control" rows="3"
+                      placeholder="Anotaciones adicionales sobre la asignación"></textarea>
+        </div>
     </div>
-    <button class="btn btn-primary mt-3" type="submit">Asignar</button>
+    <div class="mt-4 d-flex gap-2 flex-wrap">
+        <button type="submit" class="btn btn-accion btn-lg">Asignar beca</button>
+        <a href="{{ url_for('becas.listar') }}" class="btn btn-outline-secondary btn-lg">Cancelar</a>
+    </div>
 </form>
 {% endblock %}

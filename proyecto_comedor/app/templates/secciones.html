@@ -1,22 +1,44 @@
 {% extends "base.html" %}
+{% block title %}Secciones · Comedor Escolar{% endblock %}
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h2>Secciones</h2>
-    <a href="{{ url_for('secciones.nuevo') }}" class="btn btn-primary">+ Nueva seccion</a>
+<div class="encabezado-pagina">
+    <div>
+        <h1 class="h2 titulo-pagina mb-2">Secciones</h1>
+        <p class="texto-suave mb-0">Consulte los niveles y grupos de cada año lectivo.</p>
+    </div>
+    {% if puede_editar %}
+    <a href="{{ url_for('secciones.nuevo') }}" class="btn btn-primary btn-lg">+ Nueva sección</a>
+    {% endif %}
 </div>
-<table class="table table-bordered bg-white">
-    <thead><tr><th>Nivel</th><th>Grupo</th><th>Año lectivo</th><th>Total estudiantes</th></tr></thead>
-    <tbody>
-        {% for s in secciones %}
-        <tr>
-            <td>{{ s.nivel }}</td>
-            <td>{{ s.grupo }}</td>
-            <td>{{ s.anio_lectivo }}</td>
-            <td>{{ s.total_estudiantes }}</td>
-        </tr>
-        {% else %}
-        <tr><td colspan="4" class="text-center">No hay secciones registradas.</td></tr>
-        {% endfor %}
-    </tbody>
-</table>
+
+<div class="caja">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Nivel</th>
+                    <th>Grupo</th>
+                    <th>Año lectivo</th>
+                    <th class="text-end">Total de estudiantes</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in secciones %}
+                <tr>
+                    <td class="fw-bold">{{ s.nivel }}</td>
+                    <td>{{ s.grupo }}</td>
+                    <td>{{ s.anio_lectivo }}</td>
+                    <td class="text-end"><span class="insignia insignia-marron">{{ s.total_estudiantes }}</span></td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="text-center py-5">
+                        <p class="texto-suave mb-0">Aún no hay secciones registradas.{% if puede_editar %} Use el botón &laquo;Nueva sección&raquo; para comenzar.{% endif %}</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
 {% endblock %}

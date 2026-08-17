@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paleta de Colores - Comedor Escolar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #FAFBFC 0%, #F8F6F4 100%);
+            padding: 2rem;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #374059;
+            margin-bottom: 0.5rem;
+            font-size: 2.5rem;
+            letter-spacing: -0.02em;
+        }
+        
+        .subtitle {
+            color: #6B7280;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .color-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 16px 40px rgba(55, 64, 89, 0.16);
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .color-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 48px rgba(55, 64, 89, 0.2);
+        }
+        
+        .color-sample {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .color-info {
+            padding: 1.5rem;
+        }
+        
+        .color-name {
+            font-size: 1.4rem;
+            color: #374059;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+        
+        .color-code {
+            font-family: "Courier New", monospace;
+            font-size: 1rem;
+            color: #6B7280;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .color-usage {
+            font-size: 0.85rem;
+            color: #6B7280;
+            line-height: 1.6;
+        }
+        
+        .section-title {
+            color: #374059;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 2.5rem 0 1.5rem;
+            letter-spacing: -0.02em;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.8rem;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 4px;
+            width: 60px;
+            background: linear-gradient(90deg, #C58B7E, #DFC6CC);
+            border-radius: 99px;
+        }
+        
+        .examples {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 16px 40px rgba(55, 64, 89, 0.12);
+            margin-top: 2rem;
+        }
+        
+        .example-group {
+            margin-bottom: 2rem;
+        }
+        
+        .example-group h3 {
+            color: #374059;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .button-examples {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.85rem 1.6rem;
+            border-radius: 16px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            letter-spacing: -0.01em;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(55, 64, 89, 0.12);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #374059, #4a5370);
+            color: white;
+        }
+        
+        .btn-action {
+            background: linear-gradient(135deg, #C58B7E, #D97A6B);
+            color: white;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #374059;
+            color: #374059;
+        }
+        
+        .input-example {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .form-group label {
+            color: #374059;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+        
+        .form-group input {
+            padding: 0.85rem 1.2rem;
+            border-radius: 16px;
+            border: 1.5px solid #EDE9E6;
+            background: #FAFBFC;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            color: #374059;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #C58B7E;
+            box-shadow: 0 0 0 3px rgba(197, 139, 126, 0.15);
+            background: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Paleta de Colores Moderna</h1>
+        <p class="subtitle">Sistema de diseño para Comedor Escolar 2026</p>
+        
+        <div class="grid">
+            <div class="color-card">
+                <div class="color-sample" style="background: #374059;">
+                    Primario
+                </div>
+                <div class="color-info">
+                    <div class="color-name">Azul Oscuro</div>
+                    <div class="color-code">#374059</div>
+                    <div class="color-usage">Utilizado para textos principales, headers, botones primarios y elementos de confianza.</div>
+                </div>
+            </div>
+            
+            <div class="color-card">
+                <div class="color-sample" style="background: #DFC6CC;">
+                    Acento
+                </div>
+                <div class="color-info">
+                    <div class="color-name">Rosa Claro</div>
+                    <div class="color-code">#DFC6CC</div>
+                    <div class="color-usage">Acentos suaves, fondos de tarjetas y elementos secundarios.</div>
+                </div>
+            </div>
+            
+            <div class="color-card">
+                <div class="color-sample" style="background: #E9D1CC;">
+                    Acento
+                </div>
+                <div class="color-info">
+                    <div class="color-name">Rosa Melocotón</div>
+                    <div class="color-code">#E9D1CC</div>
+                    <div class="color-usage">Acentos cálidos y fondos de notificaciones informativas.</div>
+                </div>
+            </div>
+            
+            <div class="color-card">
+                <div class="color-sample" style="background: #C58B7E;">
+                    Detalle
+                </div>
+                <div class="color-info">
+                    <div class="color-name">Marrón Rosado</div>
+                    <div class="color-code">#C58B7E</div>
+                    <div class="color-usage">Detalles de acción, botones de énfasis y elementos importantes.</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="examples">
+            <div class="section-title">Ejemplos de Componentes</div>
+            
+            <div class="example-group">
+                <h3>Botones</h3>
+                <div class="button-examples">
+                    <button class="btn btn-primary">Botón Primario</button>
+                    <button class="btn btn-action">Botón de Acción</button>
+                    <button class="btn btn-outline">Botón Outline</button>
+                </div>
+            </div>
+            
+            <div class="example-group">
+                <h3>Formularios</h3>
+                <div class="input-example">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="correo@ejemplo.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="name">Nombre</label>
+                        <input type="text" id="name" placeholder="Tu nombre">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

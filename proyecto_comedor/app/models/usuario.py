@@ -20,3 +20,17 @@ def insertar(nombre_usuario, correo, contrasena, id_rol, id_estado=1):
 
 def eliminar(id_usuario):
     db.call_proc("PKG_USUARIO_ROL.sp_usuario_eliminar", [id_usuario])
+
+
+def autenticar(nombre_usuario, contrasena):
+    """Valida credenciales contra la tabla USUARIO.
+
+    La comparacion la hace la base (sp_autenticar): la contrasena viaja en claro
+    hasta ahi, se resume con SHA-256 y se compara con lo guardado. Devuelve los
+    datos de la cuenta, o None si las credenciales no sirven. No distingue
+    usuario inexistente de contrasena errada, a proposito.
+    """
+    filas = db.call_proc_cursor("PKG_USUARIO_ROL.sp_autenticar", [
+        nombre_usuario, contrasena,
+    ])
+    return filas[0] if filas else None

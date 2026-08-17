@@ -1,24 +1,57 @@
 {% extends "base.html" %}
+{% block title %}Nuevo estudiante · Comedor Escolar{% endblock %}
 {% block content %}
-<h2>Nuevo estudiante</h2>
-<form method="post" class="bg-white p-4 rounded shadow-sm">
-    <div class="row g-3">
-        <div class="col-md-4"><label class="form-label">Carne</label><input name="carnet" class="form-control" required></div>
-        <div class="col-md-4"><label class="form-label">Nombre</label><input name="nombre" class="form-control" required></div>
-        <div class="col-md-4"><label class="form-label">Primer apellido</label><input name="apellido1" class="form-control" required></div>
-        <div class="col-md-4"><label class="form-label">Segundo apellido</label><input name="apellido2" class="form-control"></div>
-        <div class="col-md-4"><label class="form-label">Fecha de nacimiento</label><input type="date" name="fecha_nac" class="form-control"></div>
+<div class="encabezado-pagina">
+    <div>
+        <h1 class="h2 titulo-pagina mb-2">Nuevo estudiante</h1>
+        <p class="texto-suave mb-0">Complete los datos del estudiante para registrarlo en el sistema.</p>
+    </div>
+    <a href="{{ url_for('estudiantes.listar') }}" class="btn btn-outline-primary">Volver a estudiantes</a>
+</div>
+
+<form method="post" class="tarjeta tarjeta-formulario">
+    <div class="row g-4">
         <div class="col-md-4">
-            <label class="form-label">Seccion</label>
-            <select name="id_seccion" class="form-select" required>
+            <label class="form-label" for="carnet">Carné</label>
+            <input id="carnet" name="carnet" class="form-control" required autofocus>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" class="form-control" required>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="apellido1">Primer apellido</label>
+            <input id="apellido1" name="apellido1" class="form-control" required>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="apellido2">Segundo apellido</label>
+            <input id="apellido2" name="apellido2" class="form-control">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="fecha_nac">Fecha de nacimiento</label>
+            <input type="date" id="fecha_nac" name="fecha_nac" class="form-control">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="id_seccion">Sección</label>
+            <select id="id_seccion" name="id_seccion" class="form-select" required>
+                <option value="" selected disabled>Elija una sección</option>
                 {% for s in secciones %}
-                <option value="{{ s.id_seccion }}">{{ s.nivel }} - {{ s.grupo }}</option>
+                <option value="{{ s.id_seccion }}">{{ s.nivel }} &ndash; {{ s.grupo }}</option>
                 {% endfor %}
             </select>
         </div>
-        <div class="col-md-6"><label class="form-label">Direccion</label><input name="direccion" class="form-control"></div>
-        <div class="col-md-6"><label class="form-label">Telefono</label><input name="telefono" class="form-control"></div>
+        <div class="col-md-6">
+            <label class="form-label" for="direccion">Dirección</label>
+            <input id="direccion" name="direccion" class="form-control">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="telefono">Teléfono</label>
+            <input id="telefono" name="telefono" class="form-control">
+        </div>
     </div>
-    <button class="btn btn-primary mt-3" type="submit">Guardar</button>
+    <div class="mt-4 d-flex gap-2 flex-wrap">
+        <button type="submit" class="btn btn-primary btn-lg">Guardar estudiante</button>
+        <a href="{{ url_for('estudiantes.listar') }}" class="btn btn-outline-secondary btn-lg">Cancelar</a>
+    </div>
 </form>
 {% endblock %}

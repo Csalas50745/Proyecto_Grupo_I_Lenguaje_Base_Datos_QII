@@ -1,28 +1,54 @@
 {% extends "base.html" %}
+{% block title %}Usuarios · Comedor Escolar{% endblock %}
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h2>Usuarios</h2>
-    <a href="{{ url_for('usuarios.nuevo') }}" class="btn btn-primary">+ Nuevo usuario</a>
+<div class="encabezado-pagina">
+    <div>
+        <h1 class="h2 titulo-pagina mb-2">Usuarios</h1>
+        <p class="texto-suave mb-0">Gestione las personas autorizadas a usar el sistema y el rol de cada una.</p>
+    </div>
+    {% if puede_editar %}
+    <a href="{{ url_for('usuarios.nuevo') }}" class="btn btn-primary btn-lg">+ Nuevo usuario</a>
+    {% endif %}
 </div>
-<table class="table table-bordered bg-white">
-    <thead><tr><th>Usuario</th><th>Correo</th><th>Rol</th><th>Estado</th><th></th></tr></thead>
-    <tbody>
-        {% for u in usuarios %}
-        <tr>
-            <td>{{ u.nombre_usuario }}</td>
-            <td>{{ u.correo }}</td>
-            <td>{{ u.nombre_rol }}</td>
-            <td>{{ u.estado }}</td>
-            <td>
-                <form method="post" action="{{ url_for('usuarios.eliminar', id_usuario=u.id_usuario) }}"
-                      onsubmit="return confirm('¿Eliminar este usuario?');">
-                    <button class="btn btn-danger btn-sm">Eliminar</button>
-                </form>
-            </td>
-        </tr>
-        {% else %}
-        <tr><td colspan="5" class="text-center">No hay usuarios registrados.</td></tr>
-        {% endfor %}
-    </tbody>
-</table>
+
+<div class="caja">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Usuario</th>
+                    <th>Correo</th>
+                    <th>Rol</th>
+                    <th>Estado</th>
+                    {% if puede_editar %}<th class="text-end">Acciones</th>{% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in usuarios %}
+                <tr>
+                    <td class="fw-bold">{{ u.nombre_usuario }}</td>
+                    <td>{{ u.correo }}</td>
+                    <td><span class="insignia insignia-marron">{{ u.nombre_rol }}</span></td>
+                    <td><span class="insignia insignia-gris">{{ u.estado }}</span></td>
+                    {% if puede_editar %}
+                    <td class="text-end">
+                        <form method="post" action="{{ url_for('usuarios.eliminar', id_usuario=u.id_usuario) }}"
+                              class="d-inline"
+                              onsubmit="return confirm('¿Eliminar este usuario? Esta acción no se puede deshacer.');">
+                            <button type="submit" class="btn btn-peligro btn-sm">Eliminar</button>
+                        </form>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="{{ 5 if puede_editar else 4 }}" class="text-center py-5">
+                        <p class="texto-suave mb-0">Aún no hay usuarios registrados.{% if puede_editar %} Use el botón &laquo;Nuevo usuario&raquo; para comenzar.{% endif %}</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
 {% endblock %}
